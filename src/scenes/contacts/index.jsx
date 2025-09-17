@@ -1,79 +1,65 @@
-import { Box, useTheme, Typography } from "@mui/material";
+import { Box, useTheme } from "@mui/material";
+import { Header } from "../../components";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { allGeneratorsData } from "../../data/allGeneratorsData";
+import { mockDataContacts } from "../../data/mockData";
 import { tokens } from "../../theme";
 
-const GeneratorStatus = () => {
+const Contacts = () => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
 
   const columns = [
-    { field: "id", headerName: "Generator ID", flex: 0.5 },
-    { field: "subId", headerName: "Sub ID" },
+    { field: "id", headerName: "ID", flex: 0.5 },
+    { field: "registrarId", headerName: "Registrar ID" },
     {
-      field: "status",
-      headerName: "Status",
+      field: "name",
+      headerName: "Name",
       flex: 1,
       cellClassName: "name-column--cell",
     },
     {
-      field: "location",
-      headerName: "Location",
+      field: "age",
+      headerName: "Age",
+      type: "number",
+      headerAlign: "left",
+      align: "left",
+    },
+    {
+      field: "phone",
+      headerName: "Phone Number",
       flex: 1,
     },
     {
-      field: "engineLoad",
-      headerName: "Engine Load (%)",
+      field: "email",
+      headerName: "Email",
       flex: 1,
     },
     {
-      field: "fuelLevel",
-      headerName: "Fuel Level",
+      field: "address",
+      headerName: "Address",
       flex: 1,
     },
     {
-      field: "engineHours",
-      headerName: "Engine Hours",
+      field: "city",
+      headerName: "City",
       flex: 1,
     },
     {
-      field: "engineSpeed",
-      headerName: "Engine Speed (RPM)",
-      flex: 1,
-    },
-    {
-      field: "oilPressure",
-      headerName: "Oil Pressure (PSI)",
-      flex: 1,
-    },
-    {
-      field: "batteryVoltage",
-      headerName: "Battery Voltage (V)",
-      flex: 1,
-    },
-    {
-      field: "fuelConsRate",
-      headerName: "Fuel Cons. Rate (GPH)",
-      flex: 1,
-    },
-    {
-      field: "apparentPower",
-      headerName: "Apparent Power (kVA)",
-      flex: 1,
-    },
-    {
-      field: "kwHoursExport",
-      headerName: "kW Hours Export",
+      field: "zipCode",
+      headerName: "Zip Code",
       flex: 1,
     },
   ];
   return (
-    <>
+    <Box m="20px">
+      <Header
+        title="CONTACTS"
+        subtitle="List of Contacts for Future Reference"
+      />
       <Box
+        mt="40px"
         height="75vh"
         maxWidth="100%"
-        gridColumn="span 12"
-        mb="10px"
         sx={{
           "& .MuiDataGrid-root": {
             border: "none",
@@ -104,20 +90,12 @@ const GeneratorStatus = () => {
           "& .MuiDataGrid-toolbarContainer .MuiButton-text": {
             color: `${colors.gray[100]} !important`,
           },
-          "& .css-1uh4g4p .MuiDataGrid-columnHeaderTitle": {
-             color: `${colors.primary[100]} !important`,
-          },
         }}
       >
-        <Box mb="10px">
-          <Typography variant="h2" fontWeight="600" color={colors.gray[100]}>
-            Generator Status
-          </Typography>
-        </Box>
         <DataGrid
-          rows={allGeneratorsData}
+          rows={mockDataContacts}
           columns={columns}
-          //   components={{ Toolbar: GridToolbar }}
+          components={{ Toolbar: GridToolbar }}
           initialState={{
             pagination: {
               paginationModel: {
@@ -125,11 +103,11 @@ const GeneratorStatus = () => {
               },
             },
           }}
-          //   checkboxSelection
+          checkboxSelection
         />
       </Box>
-    </>
+    </Box>
   );
 };
 
-export default GeneratorStatus;
+export default Contacts;
